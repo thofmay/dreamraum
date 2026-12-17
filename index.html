@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f4ef"><title>Dreamspace — Vision Board</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f8f4ef;--paper:#fffdfa;--ink:#302b29;--muted:#91857d;--rose:#d9aaa5;--line:#eee5de;--green:#aab6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:22px 18px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:.3px}.brand span{color:#bb8580}.avatar{width:38px;height:38px;border-radius:50%;background:#eadbd3;display:grid;place-items:center;font-family:Georgia,serif}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;color:var(--muted)}h1{font:36px/1.08 Georgia,serif;margin:10px 0 8px}p{color:var(--muted);line-height:1.5;margin:0}
+.hero{background:linear-gradient(135deg,#eee1d8,#f7eee7 55%,#e6e8df);border-radius:24px;padding:25px 22px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero:after{content:"✧";position:absolute;right:24px;top:18px;font-size:48px;color:#fff9}
+.hero p{max-width:270px;color:#746760;font-size:14px}.hero button{margin-top:18px}
+button{border:0;border-radius:999px;padding:13px 18px;background:#39322f;color:white;font-weight:600;font-size:13px;cursor:pointer}
+button.secondary{background:#f0e8e1;color:#554943}button.small{padding:9px 13px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h2{font:23px Georgia,serif;margin:0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.cat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:left;min-height:83px;cursor:pointer}.cat b{display:block;font-size:13px;margin-top:8px}.cat span{font-size:20px}
+.board{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:13px;min-height:210px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{position:relative;min-height:104px;border-radius:13px;overflow:hidden;background:#eee5de;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px;color:#685c55;font:14px Georgia,serif}.tile img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.tile .caption{position:absolute;bottom:0;left:0;right:0;padding:16px 7px 7px;color:white;background:linear-gradient(transparent,#0008);font:11px sans-serif;text-align:left}.tile .remove{position:absolute;top:5px;right:5px;border-radius:50%;width:24px;height:24px;padding:0;background:#fff;color:#514741;z-index:2}
+.add-tile{border:1px dashed #d8c9bf;background:#fcf9f6;cursor:pointer;font:13px sans-serif;color:#9a8980}
+.goal-list{display:grid;gap:8px}.goal{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}.goal input{accent-color:#b98d86;width:17px;height:17px}.goal span{font-size:13px}.goal.done span{text-decoration:line-through;color:#aaa}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffdfa;font:14px inherit;color:var(--ink);outline:none}textarea{resize:vertical;min-height:72px}
+.modal{display:none;position:fixed;inset:0;background:#211b19a6;z-index:5;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(100%,560px);background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px 32px;max-height:88vh;overflow:auto}.sheet h3{font:25px Georgia,serif;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#f8f4efeF;border-top:1px solid var(--line);padding:12px max(18px,calc((100vw - 720px)/2)) calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:3}.nav{background:none;color:#82756e;padding:5px 10px;font-size:11px}.nav strong{display:block;font-size:18px;margin-bottom:3px}.nav.active{color:#3b3330}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#39322f;color:white;padding:10px 15px;border-radius:99px;font-size:12px;display:none;z-index:9}
+@media(min-width:650px){.app{padding-top:32px}.hero{padding:34px}.grid{grid-template-columns:repeat(4,1fr)}.tile{min-height:145px}}
+</style></head>
+<body>
+<main class="app">
+ <header class="top"><div class="brand">dream<span>space</span></div><div class="avatar">D</div></header>
+ <div class="hero"><div class="eyebrow">your future starts here</div><h1>Dream it.<br>Make it real.</h1><p>Собери визуальную историю жизни, к которой хочешь прийти.</p><button id="startBtn">Создать мою карту ✧</button></div>
+ <div class="section-head"><h2>Мои сферы жизни</h2><span class="eyebrow">2027</span></div>
+ <section class="categories">
+  <button class="cat" data-cat="Путешествия"><span>✈️</span><b>Путешествия</b></button>
+  <button class="cat" data-cat="Карьера и деньги"><span>♡</span><b>Карьера и деньги</b></button>
+  <button class="cat" data-cat="Дом мечты"><span>⌂</span><b>Дом мечты</b></button>
+  <button class="cat" data-cat="Любовь"><span>♥</span><b>Любовь</b></button>
+  <button class="cat" data-cat="Здоровье"><span>✿</span><b>Здоровье</b></button>
+  <button class="cat" data-cat="Саморазвитие"><span>✧</span><b>Саморазвитие</b></button>
+ </section>
+ <div class="section-head"><h2>Моя vision board</h2><button class="secondary small" id="addBtn">＋ Добавить</button></div>
+ <section class="board"><div class="grid" id="tiles"><div class="tile add-tile" id="emptyAdd">＋<br>Добавить мечту</div></div></section>
+ <div class="section-head"><h2>Мои цели</h2><button class="secondary small" id="goalBtn">＋ Цель</button></div>
+ <section class="goal-list" id="goals"><p style="font-size:13px;padding:5px 2px">Маленькие шаги тоже ведут к большой мечте.</p></section>
+ <div class="section-head"><h2>Мантра дня</h2></div>
+ <section class="hero" style="padding:20px;margin-top:0"><div class="eyebrow">a gentle reminder</div><h2 style="font:24px Georgia,serif;margin:10px 0">Я создаю жизнь, которая мне нравится.</h2><p>Не спеши. Твоё будущее складывается из шагов сегодня.</p></section>
+</main>
+<nav class="bottom"><button class="nav active"><strong>⌂</strong>Главная</button><button class="nav" id="navBoard"><strong>✧</strong>Моя карта</button><button class="nav" id="navGoals"><strong>♡</strong>Цели</button><button class="nav" id="shareBtn"><strong>↗</strong>Поделиться</button></nav>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">Добавить мечту</h3><div class="field"><label>Название или желание</label><input type="text" id="wishTitle" placeholder="Например: увидеть Японию"></div><div class="field"><label>Категория</label><input type="text" id="wishCat" placeholder="Путешествия"></div><div class="field"><label>Изображение</label><input type="file" id="wishImage" accept="image/*"></div><div class="field"><label>Или ссылка на изображение</label><input type="text" id="wishUrl" placeholder="https://..."></div><div class="actions"><button class="secondary" id="cancel">Отмена</button><button id="saveWish">Добавить</button></div></div></div>
+<div class="modal" id="goalModal"><div class="sheet"><h3>Новая цель</h3><div class="field"><label>Что хочешь сделать?</label><input type="text" id="goalText" placeholder="Например: выучить 20 новых слов"></div><div class="actions"><button class="secondary" id="goalCancel">Отмена</button><button id="goalSave">Сохранить</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f8f4ef');tg.setBackgroundColor('#f8f4ef')}catch(e){}}
+const $=id=>document.getElementById(id); let wishes=JSON.parse(localStorage.getItem('ds-wishes')||'[]'), goals=JSON.parse(localStorage.getItem('ds-goals')||'[]'), selectedCat='';
+function persist(){localStorage.setItem('ds-wishes',JSON.stringify(wishes));localStorage.setItem('ds-goals',JSON.stringify(goals))}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function renderWishes(){const el=$('tiles');el.innerHTML='';wishes.forEach((w,i)=>{const d=document.createElement('div');d.className='tile';if(w.src){const im=document.createElement('img');im.src=w.src;d.append(im)}else d.textContent='✧';const cap=document.createElement('div');cap.className='caption';cap.textContent=w.title+(w.cat?' · '+w.cat:'');d.append(cap);const rm=document.createElement('button');rm.className='remove';rm.textContent='×';rm.onclick=()=>{wishes.splice(i,1);persist();renderWishes()};d.append(rm);el.append(d)});const add=document.createElement('div');add.className='tile add-tile';add.innerHTML='＋<br>Добавить мечту';add.onclick=openWish;el.append(add)}
+function renderGoals(){const el=$('goals');el.innerHTML='';if(!goals.length){el.innerHTML='<p style="font-size:13px;padding:5px 2px">Маленькие шаги тоже ведут к большой мечте.</p>';return}goals.forEach((g,i)=>{const d=document.createElement('label');d.className='goal'+(g.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=g.done;cb.onchange=()=>{g.done=cb.checked;persist();renderGoals()};const s=document.createElement('span');s.textContent=g.text;d.append(cb,s);el.append(d)})}
+function openWish(){selectedCat='';$('wishTitle').value='';$('wishCat').value='';$('wishUrl').value='';$('wishImage').value='';$('modal').classList.add('show')}
+$('startBtn').onclick=openWish;$('addBtn').onclick=openWish;$('emptyAdd').onclick=openWish;$('cancel').onclick=()=>$('modal').classList.remove('show');
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{$('wishCat').value=b.dataset.cat;openWish();$('wishCat').value=b.dataset.cat});
+$('saveWish').onclick=()=>{const title=$('wishTitle').value.trim();if(!title){toast('Добавь название мечты');return}const file=$('wishImage').files[0],url=$('wishUrl').value.trim(),cat=$('wishCat').value.trim();const save=src=>{wishes.push({title,cat,src});persist();renderWishes();$('modal').classList.remove('show');toast('Мечта добавлена ✧')};if(file){const r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save(url)};
+$('goalBtn').onclick=()=>$('goalModal').classList.add('show');$('goalCancel').onclick=()=>$('goalModal').classList.remove('show');$('goalSave').onclick=()=>{const t=$('goalText').value.trim();if(!t)return;goals.push({text:t,done:false});$('goalText').value='';$('goalModal').classList.remove('show');persist();renderGoals()};
+$('navBoard').onclick=()=>$('tiles').scrollIntoView({behavior:'smooth'});$('navGoals').onclick=()=>$('goals').scrollIntoView({behavior:'smooth'});
+$('shareBtn').onclick=async()=>{const text='Моя карта желаний в Dreamspace ✧';if(navigator.share){try{await navigator.share({title:'Dreamspace',text,url:location.href})}catch(e){}}else if(tg?.openTelegramLink){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(text))}else{navigator.clipboard?.writeText(location.href);toast('Ссылка скопирована')}};
+renderWishes();renderGoals();
+</script></body></html>
